@@ -63,7 +63,6 @@ function extractMoodleIds(html) {
     throw new TypeError('extractMoodleIds(html) expects a non-empty HTML string');
   }
 
-  // 1) Preferred: the inline M.cfg object.
   const cfg = parseMcfg(html);
   if (cfg && cfg.sesskey != null && cfg.userId != null && cfg.contextInstanceId != null) {
     return {
@@ -72,53 +71,6 @@ function extractMoodleIds(html) {
       contextInstanceId: cfg.contextInstanceId,
     };
   }
-
-  alert("Fallback!!")
-
-  // 2) Fallbacks per field, in order of reliability.
-
-  // sesskey: hidden form field <input name="sesskey" value="..."> or quoted attr.
-  let sesskey = null;
-  let sessMatch = html.match(/(?:name|value)\s*=\s*["']sesskey["']\s*[> ]\s*["']([^"']+)["']/i);
-  if (sessMatch) sesskey = sessMatch[1];
-  if (!sesskey) {
-    sessMatch = html.match(/["']sesskey["']\s*[:=]\s*["']([^"']+)["']/i);
-    if (sessMatch) sesskey = sessMatch[1];
-  }
-
-  // userId: body class `u-\d+` (Moodle user id) or any `data-userid="123"`.
-  let userId = null;
-  const bodyMatch = html.match(/(?:^|\s)u-(\d+)(?:\s|$)/);
-  if (bodyMatch) userId = Number(bodyMatch[1]);
-  if (userId == null) {
-    const dataMatch = html.match(/\bdata-userid\s*=\s*["'](\d+)["']/i);
-    if (dataMatch) userId = Number(dataMatch[1]);
-  }
-
-  // contextInstanceId: the course module id equals the context instance id.
-  // Body class `cmid-\d+`, or a module URL `?id=\d+` on a mod_* page, or
-  // the cmid attribute on the activity board wrapper.
-  let contextInstanceId = null;
-  const cmidMatch = html.match(/\bcmid-(\d+)\b/);
-  if (cmidMatch) contextInstanceId = Number(cmidMatch[1]);
-  if (contextInstanceId == null) {
-    const urlMatch = html.match(/mod\/[^"']+id=(\d+)/);
-    if (urlMatch) contextInstanceId = Number(urlMatch[1]);
-  }
-
-  if (sesskey == null || userId == null || contextInstanceId == null) {
-    const missing = [];
-    if (!sesskey) missing.push('sesskey');
-    if (userId == null) missing.push('userId');
-    if (contextInstanceId == null) missing.push('contextInstanceId');
-    throw new Error(`Could not extract ${missing.join(', ')} from the HTML`);
-  }
-
-  return {
-    sesskey,
-    userId,
-    contextInstanceId,
-  };
 }
 
 // Browser convenience: expose on the global scope.
