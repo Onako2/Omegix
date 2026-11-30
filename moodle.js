@@ -1,5 +1,7 @@
 // Tested on bycs.de
 
+let moodleId = null;
+
 // we need sessions <3
 function readMcfgText(html) {
   const marker = /M\.cfg\s*=\s*\{/;
@@ -71,9 +73,4 @@ function extractMoodleIds(html) {
       contextInstanceId: cfg.contextInstanceId,
     };
   }
-}
-
-// Browser convenience: expose on the global scope.
-if (typeof window !== 'undefined') {
-  window.extractMoodleIds = extractMoodleIds;
 }

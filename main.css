@@ -66,3 +66,72 @@
 .consent {
     margin: 20px
 }
+
+.cal {
+    width: 100%;
+    table-layout: fixed;
+    border-collapse: collapse;
+}
+
+.cal th {
+    overflow: hidden;
+}
+
+.cal-header {
+    background-color: white;
+}
+
+.cal-available {
+    border: 1px solid black;
+}
+
+.cal-time {
+    border: 1px solid black;
+    border-right: 2px solid black;
+}
+
+.cal-unclaimed {
+    background-color: rgb(210, 250, 210);
+}
+
+.cal-claimed {
+    background-color: rgb(250, 210, 210);
+}
+
+.cal-claimed-noverif {
+    background-color: rgb(250, 230, 230);
+}
+
+
+/* https://www.bennadel.com/blog/4536-creating-a-marquee-effect-with-css-animations.htm */
+.marquee {
+    position: relative;
+    display: flex;
+    overflow: hidden;
+    white-space: nowrap;
+    width: 100%;
+}
+
+.marquee-item {
+    flex-shrink: 0;
+    padding-right: 20px;
+    animation: marquee-content 8s linear infinite;
+}
+
+.marquee-item:nth-child(2) {
+    animation-delay: -4s;
+}
+
+.marquee:hover .marquee-item {
+    animation-play-state: paused;
+}
+
+@keyframes marquee-content {
+    from {
+        transform: translateX(100%);
+    }
+
+    to {
+        transform: translateX(-100%);
+    }
+}

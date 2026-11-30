@@ -11,6 +11,7 @@
     <style>{OMEGIX_INTERNAL_STYLE}</style>
     <script>{OMEGIX_INTERNAL_SCRIPT}</script>
 </head>
+
 <body>
     <div id="start" class="zentrist">
         <h1>Omegix</h1>
@@ -18,6 +19,17 @@
         <img src="{OMEGIX_PRINTER_IMAGE}" alt="Image of your institution's 3d-printer">
         <br>
         <button id="init-consent-btn" class="start-btn" onclick="askConsent()">START</button>
+
+        <table id="calendar" class="cal">
+            <tr class="cal-header">
+                <th>Time</th>
+                <th>Monday</th>
+                <th>Tuesday</th>
+                <th>Wednesday</th>
+                <th>Thursday</th>
+                <th>Friday</th>
+            </tr>
+        </table>
     </div>
 
     <a href="#about" class="corner">About</a>
@@ -42,5 +54,9 @@
             Printer: {OMEGIX_PRINTER_NAME}
         </p>
     </div>
+    <script>
+        tableInit();
+    </script>
 </body>
+
 </html>
