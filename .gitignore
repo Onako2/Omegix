@@ -1,4 +1,5 @@
 .env
 moodle/
+build/
 index.html
 .vscode
