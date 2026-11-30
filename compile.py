@@ -17,21 +17,22 @@ for line in (ROOT / ".env").read_text().splitlines():
 # src
 html = (ROOT / "base.html").read_text()
 css = (ROOT / "main.css").read_text()
-js = (ROOT / "moodle.js").read_text()
-js += "\n" + (ROOT / "omegix.js").read_text()
+moodle = (ROOT / "moodle.js").read_text()
+omegix = (ROOT / "omegix.js").read_text()
 
 # placeholder
 for key, value in env.items():
     html = html.replace("{" + key + "}", value)
     css = css.replace("{" + key + "}", value)
-    js = js.replace("{" + key + "}", value)
+    moodle = moodle.replace("{" + key + "}", value)
+    omegix = omegix.replace("{" + key + "}", value)
 
-# css/js
-html = html.replace('<link rel="stylesheet" href="main.css">', "")
-html = html.replace('<script src="moodle.js"></script>', "")
-html = html.replace('<script src="omegix.js"></script>', "")
-html = re.sub(r"<style>.*?</style>", lambda m: f"<style>{css}</style>", html, count=1, flags=re.S)
-html = re.sub(r"<script>.*?</script>", lambda m: f"<script>{js}</script>", html, count=1, flags=re.S)
-
-(ROOT / "index.html").write_text(html)
-print("wrote", ROOT / "index.html")
+(ROOT / "build").mkdir(parents=True, exist_ok=True)
+(ROOT / "build/index.html").write_text(html)
+print("wrote", ROOT / "build/index.html")
+(ROOT / "build/main.css").write_text(css)
+print("wrote", ROOT / "build/main.css")
+(ROOT / "build/moodle.js").write_text(moodle)
+print("wrote", ROOT / "build/moodle.js")
+(ROOT / "build/omegix.js").write_text(omegix)
+print("wrote", ROOT / "build/omegix.js")
