@@ -7,7 +7,72 @@ class BookEntry {
     }
 }
 
+function parseEntry(input) {
+    let splitted = input.split(";");
+    if (splitted.length != 3) {
+        return null;
+    }
+    let action = String(splitted[0])
+    let id = String(splitted[1])
+    let comment = String(splitted[2])
+    if (!isUuid(id)) {
+        return null;
+    }
+    if (action != "CREATE" && action != "DELETE" && action != "EDIT" && action != "ALLOW") {
+        return null;
+    }
+    if (comment.includes("<") || comment.includes(">")) {
+        return null;
+    }
+    return BookEntry(action, id, comment)
+}
+
+class CryptoEntry {
+    constructor(pub, registration, validation, username, role) {
+        this.pub = pub; // public key
+        this.registration = registration; // time when the user submitted the key
+        this.validation = validation; // time when the key has gained trust
+        this.username = username; // username of the holder of the private key
+        this.role = role; // roles: user,admin
+    }
+}
+
 let loaded = false;
+
+const uuidRegex = /^[0-9a-fA-F]{8}\b-[0-9a-fA-F]{4}\b-[0-9a-fA-F]{4}\b-[0-9a-fA-F]{4}\b-[0-9a-fA-F]{12}$/gi;
+
+function isUuid(uuid) {
+    return uuidRegex.test(uuid);
+}
+
+function randomUuid() {
+    return self.crypto.randomUUID();
+}
+
+// https://www.geeksforgeeks.org/javascript/calculate-current-week-number-in-javascript/
+function getDateWeek(date) {
+    const currentDate = 
+        (typeof date === 'object') ? date : new Date();
+    const januaryFirst = 
+        new Date(currentDate.getFullYear(), 0, 1);
+    const daysToNextMonday = 
+        (januaryFirst.getDay() === 1) ? 0 : 
+        (7 - januaryFirst.getDay()) % 7;
+    const nextMonday = 
+        new Date(currentDate.getFullYear(), 0, 
+        januaryFirst.getDate() + daysToNextMonday);
+
+    return (currentDate < nextMonday) ? 52 : 
+    (currentDate > nextMonday ? Math.ceil(
+    (currentDate - nextMonday) / (24 * 3600 * 1000) / 7) : 1);
+}
+
+const currentDate = new Date();
+const day = currentDate.getUTCDay() // we want to work independently of time zones, users might be in different time zones
+let weekNumber = getDateWeek() + 1;
+if (day >= 5) {
+    weekNumber++; // On weekends, we'll use the next week for planning
+}
 
 function askConsent() {
     document.getElementById("init-consent-btn").remove();
@@ -81,6 +146,9 @@ function getDateWeek(date) {
 }
 
 function tableInit() {
+    let header = document.getElementById("week-display");
+
+    header.innerText = "Kalenderwoche " + weekNumber;
     let slotsRaw = "{OMEGIX_TIME_SLOTS}";
     if (slotsRaw == "{OMEGIX_TIME_SLOTS" + "}") {
         slotsRaw = "08:00-09:30;09:45-11:15;11:35-13:05;13:20-14:50";

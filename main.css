@@ -102,6 +102,11 @@
     background-color: rgb(250, 230, 230);
 }
 
+.cal-week {
+    border-top: 1px solid black;
+    padding-top: 20px;
+    margin-bottom: 5px;
+}
 
 /* https://www.bennadel.com/blog/4536-creating-a-marquee-effect-with-css-animations.htm */
 .marquee {
