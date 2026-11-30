@@ -1,3 +1,12 @@
+// TODO: Implement
+class BookEntry {
+    constructor(action, id, comment) {
+        this.action = action;
+        this.id = id;
+        this.comment = comment;
+    }
+}
+
 let loaded = false;
 
 function askConsent() {
@@ -10,10 +19,10 @@ function askConsent() {
     const agree = document.createElement("button");
     const decline = document.createElement("button");
     notice.innerText = "NOTICE: By using this tool you agree to the terms as described in the AGPL license.";
-    licenseUrl.setAttribute("href", "https://" + "github.com/Onako2/Omegix/blob/main/LICENSE");
+    licenseUrl.setAttribute("href", "https://github.com/Onako2/Omegix/blob/main/LICENSE");
     licenseUrl.setAttribute("target", "_blank");
     licenseUrl.setAttribute("rel", "noopener noreferrer");
-    licenseUrl.innerText = "https://" + "github.com/Onako2/Omegix/blob/main/LICENSE";
+    licenseUrl.innerText = "https://github.com/Onako2/Omegix/blob/main/LICENSE";
     agree.innerText = "Agree";
     agree.setAttribute("onClick", "start();");
     agree.classList.add("consent");
@@ -29,12 +38,20 @@ function askConsent() {
 }
 
 function start() {
-    fetch('https://' + '{OMEGIX_MOODLE}mod/board/view.php?id={OMEGIX_MOODLE_BOARD_ID}', {
+    fetch('{OMEGIX_MOODLE}mod/board/view.php?id={OMEGIX_MOODLE_BOARD_ID}', {
         'credentials': 'include',
         'method': 'GET',
         'mode': 'cors'
     }).then(smth => {
         smth.text().then(body => {
+            extractMoodleIds(body);
+            // createPost("Header", "krasser content!");
+            // TODO: Remove, this is just temporary
+            getBoard("{OMEGIX_MOODLE_BOARD_ACTIVITY_ID}")
+                .then(colResult => {
+                    const col = getColumn(colResult, "{OMEGIX_MOODLE_COLUMN_ID}").data;
+                    alert(stripHtml(col ? ("name=" + col.name + " notes=" + col.notes.map(n => n.content).join("")) : col));
+                });
             document.getElementById("consent").remove();
             loaded = true;
         }).catch(ex => {
