@@ -139,7 +139,7 @@ function stripHtml(text) {
   if (typeof text !== 'string') return text;
   return text
     .replace(/\\</g, '</')    // Moodle escapes </ as \</
-    .replace(/<[^>]*>/g, ''); // remove all remaining tags
+    .replace(/[<>]/g, '');    // remove all tag delimiters to prevent tag re-formation
 }
 
 function parseResult(raw) {
