@@ -1,33 +1,50 @@
+/* NEU: statt "* { transition: all 1s }" nur noch kurze Übergänge an den Stellen, wo sie sinnvoll sind */
 * {
-    transition: all 1s ease-out;
+    box-sizing: border-box;
 }
-
+ 
+a,
+button,
+.corner,
+.cal td {
+    transition: all 0.2s ease-out;
+}
+ 
 .zentrist {
-    background-color: lightgray;
-    border: 1px solid black;
-    border-radius: 5px;
+    background-color: #1c1d2f; /* NEU: deine Farbe */
+    color: #f2f3fa; /* NEU: heller Text */
+    padding: 24px; /* NEU */
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25); /* NEU */
+    border: 0px solid black;
+    border-radius: 10px; /* NEU: war 5px */
     width: 80%;
-    margin: 0 auto;
+    margin: 24px auto; /* NEU: war 0 auto */
     text-align: center;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; /* NEU */
 }
-
+ 
+.zentrist a { /* NEU */
+    color: #aab2ff;
+}
+ 
 .corner {
     position: fixed;
-    bottom: 10px;
-    left: 10px;
-    padding: 10px;
+    bottom: 16px; /* NEU: war 10px */
+    left: 16px; /* NEU: war 10px */
+    padding: 10px 16px; /* NEU */
     background-color: lightgray;
     border: 1px solid black;
-    border-radius: 5px;
+    border-radius: 999px; /* NEU: war 5px */
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2); /* NEU */
     opacity: 0.5;
     color: black;
     text-decoration: none;
 }
-
+ 
 .corner:hover {
     opacity: 1;
 }
-
+ 
 .info-box {
     display: none;
     position: fixed;
@@ -38,17 +55,19 @@
     width: 90%;
     height: 90%;
     padding: 20px;
+    overflow-y: auto; /* NEU */
     background-color: rgba(220, 220, 220, 0.6);
     backdrop-filter: blur(20px);
     border: 1px solid black;
-    border-radius: 5px;
+    border-radius: 16px; /* NEU: war 5px */
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35); /* NEU */
     text-align: center;
 }
-
+ 
 .info-box:target {
     display: block;
 }
-
+ 
 .close {
     position: absolute;
     top: 5px;
@@ -57,59 +76,70 @@
     color: black;
     text-decoration: none;
 }
-
+ 
 .start-btn {
     margin: 20px;
-    padding: 20px;
+    padding: 14px 32px; /* NEU: war 20px */
+    color: white; /* NEU */
+    background-color: #3a3d6b; /* NEU */
+    border: 0; /* NEU */
+    border-radius: 999px; /* NEU */
+    cursor: pointer; /* NEU */
 }
-
+ 
+.start-btn:hover { /* NEU */
+    background-color: #4b4f8a;
+}
+ 
 .consent {
     margin: 20px
 }
-
+ 
 .cal {
     width: 100%;
     table-layout: fixed;
     border-collapse: collapse;
 }
-
+ 
 .cal th {
     overflow: hidden;
+    color: #1c1d2f;
 }
-
+ 
 .cal-header {
     background-color: white;
 }
-
+ 
 .cal-available {
     border: 1px solid black;
     cursor: pointer;
 }
-
+ 
 .cal-time {
     border: 1px solid black;
     border-right: 2px solid black;
+    background-color: #ffffff;
 }
-
+ 
 .cal-unclaimed {
-    background-color: rgb(210, 250, 210);
+    background-color: rgb(21, 173, 21); /* NEU: war rgb(210, 250, 210), also heller */
 }
-
+ 
 .cal-claimed {
-    background-color: rgb(250, 210, 210);
+    background-color: rgb(255, 0, 0);
 }
-
+ 
 .cal-claimed-noverif {
-    background-color: rgb(250, 230, 230);
+    background-color: rgb(251, 167, 0);
 }
-
+ 
 .cal-week {
     border-top: 1px solid black;
     padding-top: 20px;
     margin-bottom: 5px;
 }
+ 
 
-/* https://www.bennadel.com/blog/4536-creating-a-marquee-effect-with-css-animations.htm */
 .marquee {
     position: relative;
     display: flex;
@@ -117,27 +147,28 @@
     white-space: nowrap;
     width: 100%;
 }
-
+ 
 .marquee-item {
     flex-shrink: 0;
     padding-right: 20px;
     animation: marquee-content 8s linear infinite;
 }
-
+ 
 .marquee-item:nth-child(2) {
     animation-delay: -4s;
 }
-
+ 
 .marquee:hover .marquee-item {
     animation-play-state: paused;
 }
-
+ 
 @keyframes marquee-content {
     from {
         transform: translateX(100%);
     }
-
+ 
     to {
         transform: translateX(-100%);
     }
 }
+ 
