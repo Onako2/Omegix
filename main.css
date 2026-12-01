@@ -83,6 +83,7 @@
 
 .cal-available {
     border: 1px solid black;
+    cursor: pointer;
 }
 
 .cal-time {

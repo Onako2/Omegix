@@ -76,15 +76,42 @@ function extractMoodleIds(html) {
   }
 }
 
+async function getMoodleUserName(userId) {
+  const id = String(userId);
+  try {
+    const profileUrl = new URL("{OMEGIX_MOODLE}user/profile.php", window.location.href);
+    profileUrl.searchParams.set("id", id);
+    const response = await fetch(profileUrl.toString(), {
+      credentials: "include",
+      method: "GET",
+      mode: "cors",
+    });
+    if (!response.ok) throw new Error(`Profile request failed: ${response.status}`);
+
+    const html = await response.text();
+    const profile = new DOMParser().parseFromString(html, "text/html");
+    return profile.querySelector(".page-header-headings h1")?.textContent?.trim() || null;
+  } catch (error) {
+    console.warn(`Could not load Moodle profile for user ${id}:`, error);
+    return null;
+  }
+}
+
 // create a simple text post (this isn't a linux iso platform)
-function createPost(heading, content) {
-  const body = "id=0&columnid={OMEGIX_MOODLE_COLUMN_ID}" +
-    "&ownerid=" + moodleId.userId +
-    "&groupid=" + "" +
-    "&sesskey=" + moodleId.sesskey +
-    "&_qf__mod_board_local_form_note_edit=1&heading=" + heading +
-    "&content=" + content +
-    "&mediatype=0";
+function createPost(heading, content, userId = moodleId.userId, userName = moodleId.userName) {
+  const body = new URLSearchParams({
+    id: "0",
+    columnid: "{OMEGIX_MOODLE_COLUMN_ID}",
+    ownerid: String(userId),
+    userid: String(userId),
+    username: userName || moodleId.userName || "",
+    groupid: "",
+    sesskey: moodleId.sesskey,
+    _qf__mod_board_local_form_note_edit: "1",
+    heading: heading,
+    content: content,
+    mediatype: "0",
+  }).toString();
   const url = "{OMEGIX_MOODLE}mod/board/note_create_ajax.php";
   return fetch(url, {
     'credentials': 'include',
@@ -95,8 +122,8 @@ function createPost(heading, content) {
       'Accept': 'application/json, text/javascript, */*; q=0.01'
     },
     'body': body
-  }).then(smth => {
-    return parseResult(smth.text());
+  }).then(response => {
+    return response.text().then(parseResult);
   }).catch(ex => {
     alert("Omegix Error " + ex);
   });
