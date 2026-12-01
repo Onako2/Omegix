@@ -1,0 +1,58 @@
+name: Validate JavaScript and HTML
+
+on: [pull_request, push]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-26.04
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          package-manager-cache: false
+
+      - name: Validate JavaScript
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          mapfile -d '' files < <(
+            find . -type f \
+              \( -iname '*.js' -o -iname '*.mjs' -o -iname '*.cjs' \) \
+              ! -path './.git/*' -print0
+          )
+
+          for file in "${files[@]}"; do
+            echo "Checking $file"
+            node --check "$file"
+          done
+
+          echo "JavaScript validation completed."
+
+      - name: Install HTML validator
+        run: npm install --global html-validate
+
+      - name: Validate HTML
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          mapfile -d '' files < <(
+            find . -type f \
+              \( -iname '*.htm' -o -iname '*.html' \) \
+              ! -path './.git/*' -print0
+          )
+
+          if ((${#files[@]})); then
+            html-validate "${files[@]}"
+          else
+            echo "No HTML files found."
+          fi
