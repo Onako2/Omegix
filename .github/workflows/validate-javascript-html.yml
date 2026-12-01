@@ -1,7 +1,5 @@
 name: Validate JavaScript and HTML
-
 on: [pull_request, push]
-
 permissions:
   contents: read
 
