@@ -14,9 +14,9 @@
     <div id="start" class="zentrist">
         <h1>Omegix</h1>
         <h2>{OMEGIX_PRINTER_NAME}</h2>
-        <button id="init-consent-btn" class="start-btn" onclick="askConsent()">START</button>
+        <button id="init-consent-btn" class="start-btn" type="button" onclick="askConsent()">START</button>
 
-        <div id="calendar-whole" hidden=true>
+        <div id="calendar-whole" hidden>
             <div class="cal-weekbar">
                 <button id="week-prev" class="week-btn" type="button" aria-label="Previous week">&#8249;</button>
                 <h3 id="week-display" class="cal-week">WEEK</h3>
@@ -24,23 +24,26 @@
                 <button id="calendar-reload" class="week-btn reload-btn" type="button" aria-label="Reload bookings" title="Reload bookings">&#8635;</button>
             </div>
             <table id="calendar" class="cal">
-                <tr class="cal-header">
-                    <th>Time</th>
-                    <th>Monday</th>
-                    <th>Tuesday</th>
-                    <th>Wednesday</th>
-                    <th>Thursday</th>
-                    <th>Friday</th>
-                </tr>
+                <thead>
+                    <tr class="cal-header">
+                        <th>Time</th>
+                        <th>Monday</th>
+                        <th>Tuesday</th>
+                        <th>Wednesday</th>
+                        <th>Thursday</th>
+                        <th>Friday</th>
+                    </tr>
+                </thead>
+                <tbody id="calendar-body"></tbody>
             </table>
         </div>
         <div id="consentius">
         </div>
         <br>
-        <img src="{OMEGIX_PRINTER_IMAGE}" alt="Image of your institution's 3d-printer" style="object-fit: contain;">
+        <img class="printer-img" src="{OMEGIX_PRINTER_IMAGE}" alt="Image of your institution's 3d-printer">
     </div>
 
-    <div id="loading-overlay" class="loading-overlay" hidden=true>
+    <div id="loading-overlay" class="loading-overlay" hidden>
         <div class="loading-box">
             <div class="spinner"></div>
             <p>Loading bookings&hellip;</p>

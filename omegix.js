@@ -506,8 +506,8 @@ function renderCalendar() {
     if (nextBtn) nextBtn.disabled = weekDiff >= maxWeeksAhead;
 
     // Clear existing rows (keep the header row).
-    const calendar = document.getElementById("calendar");
-    for (const row of Array.from(calendar.querySelectorAll("tr.cal-row"))) row.remove();
+    const calendarBody = document.getElementById("calendar-body");
+    calendarBody.innerHTML = "";
 
     for (let i = 0; i < calendarSlots.length; i++) {
         const row = document.createElement("tr");
@@ -546,7 +546,7 @@ function renderCalendar() {
             }
             row.appendChild(cell);
         }
-        calendar.appendChild(row);
+        calendarBody.appendChild(row);
     }
 
     if (Array.isArray(entries)) {

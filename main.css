@@ -94,6 +94,10 @@ button,
     margin: 20px
 }
 
+.printer-img {
+    object-fit: contain;
+}
+
 .cal {
     width: 100%;
     table-layout: fixed;
