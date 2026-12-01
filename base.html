@@ -14,12 +14,15 @@
     <div id="start" class="zentrist">
         <h1>Omegix</h1>
         <h2>{OMEGIX_PRINTER_NAME}</h2>
-        <img src="{OMEGIX_PRINTER_IMAGE}" alt="Image of your institution's 3d-printer" style="object-fit: contain;">
-        <br>
         <button id="init-consent-btn" class="start-btn" onclick="askConsent()">START</button>
 
-        <div>
-            <h3 id="week-display" class="cal-week">WEEK</h3>
+        <div id="calendar-whole" hidden=true>
+            <div class="cal-weekbar">
+                <button id="week-prev" class="week-btn" type="button" aria-label="Previous week">&#8249;</button>
+                <h3 id="week-display" class="cal-week">WEEK</h3>
+                <button id="week-next" class="week-btn" type="button" aria-label="Next week">&#8250;</button>
+                <button id="calendar-reload" class="week-btn reload-btn" type="button" aria-label="Reload bookings" title="Reload bookings">&#8635;</button>
+            </div>
             <table id="calendar" class="cal">
                 <tr class="cal-header">
                     <th>Time</th>
@@ -30,6 +33,17 @@
                     <th>Friday</th>
                 </tr>
             </table>
+        </div>
+        <div id="consentius">
+        </div>
+        <br>
+        <img src="{OMEGIX_PRINTER_IMAGE}" alt="Image of your institution's 3d-printer" style="object-fit: contain;">
+    </div>
+
+    <div id="loading-overlay" class="loading-overlay" hidden=true>
+        <div class="loading-box">
+            <div class="spinner"></div>
+            <p>Loading bookings&hellip;</p>
         </div>
     </div>
 
@@ -59,5 +73,4 @@
         tableInit();
     </script>
 </body>
-
 </html>
